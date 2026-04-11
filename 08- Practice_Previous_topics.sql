@@ -17,16 +17,13 @@ CREATE TABLE emloyee(
 ALTER TABLE emloyee RENAME TO employee;
 
 -- Set default value TRUE for is_active column
-ALTER TABLE employee
-ALTER COLUMN is_active SET DEFAULT TRUE;
+ALTER TABLE employee ALTER COLUMN is_active SET DEFAULT TRUE;
 
 -- Set default current date for joining_date
-ALTER TABLE employee
-ALTER COLUMN joining_date SET DEFAULT CURRENT_DATE;
+ALTER TABLE employee ALTER COLUMN joining_date SET DEFAULT CURRENT_DATE;
 
 -- Set default current timestamp for timezone column
-ALTER TABLE employee
-ALTER COLUMN timezone SET DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE employee ALTER COLUMN timezone SET DEFAULT CURRENT_TIMESTAMP;
 
 -- View all data in table
 SELECT * FROM employee;
@@ -62,14 +59,35 @@ DELETE FROM employee WHERE employee_id = 5;
 SELECT * FROM employee;
 
 -- Update salary to 70000 for all employees whose position contains 'Developer'
-UPDATE employee 
-SET salary = '70000' 
-WHERE position LIKE '%Developer';
+UPDATE employee SET salary = '70000' WHERE position LIKE '%Developer';
 
 -- Update position to 'Software Engineer' for employees whose email starts with 'a'
-UPDATE employee 
-SET position = 'Software Engineer' 
-WHERE email LIKE 'a%';
+UPDATE employee SET position = 'Software Engineer' WHERE email LIKE 'a%';
+
+-- Remove a column timezone
+ALTER TABLE employee DROP COLUMN timezone;
+
+-- Retrive all employees name and their position
+SELECT (name,position) FROM employee;
+
+-- Update salary of all employee in the 'software engineering' position by increasing it by 10%
+UPDATE employee SET salary = salary+(salary*0.1) WHERE position = 'Software Engineer';
+
+-- Delete all employees who are not active (False)
+DELETE FROM employee where is_active = 'false';
+
+-- Rename position into department
+ALTER TABLE employee RENAME COLUMN position TO department;
+
+-- Retrive the name of employees who joined after june 2026
+SELECT name FROM employee where joining_date > '2026-06-01';
+
+-- insert a new employee
+INSERT INTO employee(name, email, department, salary, is_active, joining_date)
+	VALUES('Umer','umer@gmail.com', 'Data', '100000', 'true', '2026-07-22');
+
+-- Select data through assending order using employee_id
+SELECT * FROM employee ORDER BY employee_id ASC;
 
 -- Delete the entire table (structure + data)
 DROP TABLE employee;
